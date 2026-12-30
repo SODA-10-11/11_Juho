@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "flutter_application_1",
+            "request": "launch",
+            "type": "dart",
+            // 현재 에디터에서 활성화된(보고 있는) Dart 파일을 실행하도록 지정합니다.
+            // 만약 항상 특정 파일만 실행하고 싶다면 "lib/1st week/main.dart"처럼 직접 경로를 적으면 됩니다.
+            "program": "${file}"
+        },
+        {
+            "name": "flutter_application_1 (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile",
+            "program": "${file}"
+        },
+        {
+            "name": "flutter_application_1 (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release",
+            "program": "${file}"
+        }
+    ]
+}
