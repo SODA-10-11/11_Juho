@@ -87,7 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'Search',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.circle),
+            icon: Icon(Icons.error),
             label: 'Information',
           ),
           BottomNavigationBarItem(
