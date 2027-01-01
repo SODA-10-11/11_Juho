@@ -30,6 +30,7 @@ class HomeScreen extends StatefulWidget {
 }
 class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -44,12 +45,69 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(onPressed: () {}, icon: const Icon(Icons.search))
         ],
       ),
-      body: Center( //앱 화면 중간
-        child: Text(
-          'Copyright 2022 SODA  All rights reserved.',
-          style: TextStyle(fontSize: 14, color: Colors.grey),
-        ),
+      body: Padding(padding:EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start, //TEXT BUTTON 왼쪽으로 붙이려고 썼는데 Card에는 영향 x ListTile이라서
+        children: [
+         Card(
+          margin: const EdgeInsets.only(bottom: 12),
+          child: ListTile(
+            leading: const Icon(Icons.desktop_windows),
+            title: const Text('This is List tile'),
+            subtitle: const Text('List title 1'),
+            onTap: (){},
+          ),
+         ),
+         Card(
+          margin: const EdgeInsets.only(bottom: 12),
+          child: ListTile(
+            leading: const Icon(Icons.desktop_windows),
+            title: const Text('This is List tile'),
+            subtitle: const Text('List title 2'),
+            onTap: (){},
+          ),
+         ),
+         Card(
+          margin: const EdgeInsets.only(bottom: 12),
+          child: ListTile(
+            leading: const Icon(Icons.desktop_windows),
+            title: const Text('This is List tile'),
+            subtitle: const Text('List title 3'),
+            onTap: (){},
+          ),
+         ),
+         TextButton(
+          style: TextButton.styleFrom(
+            foregroundColor: const Color(0xff182949),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+          onPressed: () {},
+          child: Text(
+            'TEXT BUTTON',
+           ),
+          ),
+          IconButton.filled(
+            style: IconButton.styleFrom(
+              backgroundColor: const Color(0xff182949),
+              foregroundColor: Colors.white,
+            ),
+            onPressed: (){},
+            icon: const Icon(Icons.settings_outlined),
+            selectedIcon: const Icon(Icons.settings),
+          ),
+          OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              backgroundColor: const Color(0xFFFFE8E8),
+              foregroundColor: const Color(0xff182949)
+            ),
+            onPressed: (){},
+            child: Text('Outlined Button'),
+          ),
 
+        ],
+        ),
       ),
       drawer: Drawer( //설정 안하면 햄버거 자동으로 나옴
         backgroundColor: Colors.white,
