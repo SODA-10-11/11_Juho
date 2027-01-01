@@ -88,6 +88,9 @@ class _HomeScreenState extends State<HomeScreen> {
             'TEXT BUTTON',
            ),
           ),
+
+          const Spacer(), //밑으로 내려줌 공간 차지한다는 뜻
+
           IconButton.filled(
             style: IconButton.styleFrom(
               backgroundColor: const Color(0xff182949),
@@ -105,10 +108,17 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: (){},
             child: Text('Outlined Button'),
           ),
-
         ],
         ),
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        backgroundColor: const Color(0xff182949),
+        foregroundColor: Colors.white,
+        shape: const CircleBorder(),
+        child: const Icon(Icons.add),
+      ),
+
       drawer: Drawer( //설정 안하면 햄버거 자동으로 나옴
         backgroundColor: Colors.white,
         child: ListView(
