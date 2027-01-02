@@ -29,8 +29,6 @@ class HomeScreen extends StatefulWidget {
     State<HomeScreen> createState() => _HomeScreenState();
 }
 class _HomeScreenState extends State<HomeScreen> {
-  int _currentIndex = 0;
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -50,6 +48,11 @@ class _HomeScreenState extends State<HomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start, //TEXT BUTTON 왼쪽으로 붙이려고 썼는데 Card에는 영향 x ListTile이라서
         children: [
          Card(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: Color(0xFFE0E0E0)),
+          ),
+          elevation: 0,
           margin: const EdgeInsets.only(bottom: 12),
           child: ListTile(
             leading: const Icon(Icons.desktop_windows),
@@ -76,6 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
             onTap: (){},
           ),
          ),
+
          TextButton(
           style: TextButton.styleFrom(
             foregroundColor: const Color(0xff182949),
@@ -90,20 +94,22 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
 
           const Spacer(), //밑으로 내려줌 공간 차지한다는 뜻
-
           IconButton.filled(
             style: IconButton.styleFrom(
               backgroundColor: const Color(0xff182949),
               foregroundColor: Colors.white,
             ),
             onPressed: (){},
-            icon: const Icon(Icons.settings_outlined),
+            icon: const Icon(Icons.settings),
             selectedIcon: const Icon(Icons.settings),
           ),
           OutlinedButton(
             style: OutlinedButton.styleFrom(
               backgroundColor: const Color(0xFFFFE8E8),
-              foregroundColor: const Color(0xff182949)
+              foregroundColor: const Color(0xff182949),
+              side: BorderSide.none,
+              shape: const StadiumBorder(),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
             ),
             onPressed: (){},
             child: Text('Outlined Button'),
@@ -117,6 +123,28 @@ class _HomeScreenState extends State<HomeScreen> {
         foregroundColor: Colors.white,
         shape: const CircleBorder(),
         child: const Icon(Icons.add),
+      ),
+
+      bottomNavigationBar: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+          const Divider(
+            height: 1,
+            thickness: 1,
+            color: Color(0xff212121),
+          ),
+          const SizedBox(
+            height: 24,
+          ),
+          const Center(
+            child: Text(
+              'Copyright 2022 SODA All rights reserved.',
+              style: TextStyle(fontSize: 14, color: Color(0xFF000000))
+            ),
+          ),
+        ],
+        ),
       ),
 
       drawer: Drawer( //설정 안하면 햄버거 자동으로 나옴
@@ -139,36 +167,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-      ),
-      bottomNavigationBar: BottomNavigationBar( //설정 따로 안하면 기본으로 선택시 purple색 나옴
-        type: BottomNavigationBarType.fixed, //크기 고정
-        backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF4B6EB1),
-        unselectedItemColor: Colors.grey,
-        currentIndex: _currentIndex,
-        onTap: (int index){
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.favorite),
-            label: 'Favorites',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.search),
-            label: 'Search',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.error),
-            label: 'Information',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
-            label: 'Notification',
-          ),
-        ],
       ),
     );
   }
